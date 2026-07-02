@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>WA Driver's License Study Coach</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f6f5f0; color: #1a1a1a; padding-bottom: 40px; }
+.app { max-width: 640px; margin: 0 auto; padding: 0 12px; }
+.topnav { position: sticky; top: 0; z-index: 50; background: rgba(246,245,240,0.96); backdrop-filter: blur(8px); padding: 10px 0 8px; display: flex; gap: 6px; }
+.nav-btn { flex: 1; padding: 9px 2px; border: 1.5px solid #ddd; border-radius: 12px; background: #fff; color: #666; cursor: pointer; font-size: 12px; font-weight: 600; transition: all .15s; line-height: 1.3; }
+.nav-btn .ni { display: block; font-size: 18px; }
+.nav-btn.active { background: #2a5cd4; border-color: #2a5cd4; color: #fff; }
+.section { display: none; padding-top: 10px; }
+.section.active { display: block; }
+.hero { text-align: center; padding: 22px 14px 18px; background: #fff; border-radius: 18px; margin-bottom: 14px; border: 1px solid #e6e4dc; }
+.hero h1 { font-size: 21px; font-weight: 700; margin: 4px 0 4px; }
+.hero p { color: #666; font-size: 14px; }
+.hstats { display: flex; gap: 8px; margin-top: 14px; }
+.hstat { flex: 1; background: #f6f5f0; border-radius: 12px; padding: 10px 4px; }
+.hstat b { display: block; font-size: 20px; color: #2a5cd4; }
+.hstat span { font-size: 11px; color: #888; }
+.card { background: #fff; border: 1px solid #e6e4dc; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.card p, .card li { font-size: 14px; color: #444; line-height: 1.65; }
+.card ul { padding-left: 18px; }
+.card li { margin-bottom: 5px; }
+.tag { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; letter-spacing: .2px; }
+.tag-blue { background: #e8f0fe; color: #2a5cd4; }
+.tag-green { background: #e6f4ea; color: #1e7e34; }
+.tag-amber { background: #fdf1cc; color: #8a6202; }
+.tag-red { background: #fce8e6; color: #c0392b; }
+.tag-purple { background: #f1eaff; color: #6b34c9; }
+.trick { background: #f3eeff; border: 1px solid #ddc9ff; border-radius: 10px; padding: 10px 13px; font-size: 13px; color: #5b2cb5; margin-top: 10px; line-height: 1.55; }
+.tipbox { background: #fdf1cc; border: 1px solid #eecf6d; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #7a5701; margin-bottom: 12px; line-height: 1.55; }
+.stitle { font-size: 17px; font-weight: 700; margin: 16px 0 10px; }
+.mastery { margin-bottom: 8px; }
+.mrow { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+.mname { flex: 0 0 148px; font-size: 12.5px; color: #555; font-weight: 600; }
+.mbar { flex: 1; background: #ececе4; background: #ecebe2; border-radius: 20px; height: 12px; overflow: hidden; }
+.mfill { height: 100%; border-radius: 20px; background: #34a853; transition: width .5s; }
+.mpct { flex: 0 0 38px; text-align: right; font-size: 12px; color: #888; font-weight: 600; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px,1fr)); gap: 8px; }
+.badge { background: #fff; border: 1px solid #e6e4dc; border-radius: 12px; padding: 10px 6px; text-align: center; opacity: .35; filter: grayscale(1); }
+.badge.earned { opacity: 1; filter: none; border-color: #f0c040; background: #fffdf2; }
+.badge .bi { font-size: 24px; }
+.badge .bn { font-size: 11px; font-weight: 700; margin-top: 4px; }
+.badge .bd { font-size: 10px; color: #888; margin-top: 2px; line-height: 1.3; }
+.bigbtn { display: block; width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; text-align: left; }
+.bb-blue { background: #2a5cd4; color: #fff; }
+.bb-white { background: #fff; color: #1a1a1a; border: 1.5px solid #ddd; }
+.bigbtn small { display: block; font-weight: 500; font-size: 12.5px; opacity: .75; margin-top: 3px; }
+.sign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; }
+.sign-card { background: #fff; border: 1px solid #e6e4dc; border-radius: 14px; padding: 12px 8px 10px; text-align: center; cursor: pointer; transition: border-color .15s; }
+.sign-card.open { border-color: #2a5cd4; }
+.sign-name { font-size: 12.5px; font-weight: 700; margin-top: 6px; }
+.sign-detail { display: none; font-size: 11.5px; color: #555; line-height: 1.45; margin-top: 6px; text-align: left; background: #f6f5f0; border-radius: 8px; padding: 8px; }
+.sign-card.open .sign-detail { display: block; }
+.qwrap { }
+.qbar { background: #ecebe2; border-radius: 20px; height: 10px; margin-bottom: 12px; overflow: hidden; }
+.qfill { height: 100%; background: #34a853; border-radius: 20px; transition: width .35s; }
+.qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.qcount { font-size: 13px; color: #999; font-weight: 600; }
+.listen { border: 1.5px solid #ddd; background: #fff; border-radius: 20px; padding: 5px 13px; font-size: 13px; cursor: pointer; color: #555; font-weight: 600; }
+.qtext { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.opt { padding: 14px 15px; border: 1.5px solid #d5d4cb; border-radius: 12px; background: #fff; font-size: 15px; cursor: pointer; text-align: left; line-height: 1.4; transition: all .12s; width: 100%; font-family: inherit; color: #1a1a1a; }
+.opt:active { transform: scale(.99); }
+.opt.correct { border-color: #34a853; background: #e6f4ea; color: #1e7e34; font-weight: 600; }
+.opt.wrong { border-color: #d93025; background: #fce8e6; color: #c0392b; }
+.opt.picked { border-color: #2a5cd4; background: #e8f0fe; }
+.fb { padding: 13px 15px; border-radius: 12px; margin-bottom: 12px; font-size: 14px; line-height: 1.55; display: none; }
+.fb.show { display: block; }
+.fb.good { background: #e6f4ea; color: #1e7e34; border: 1px solid #a8d5b5; }
+.fb.bad { background: #fce8e6; color: #b03024; border: 1px solid #f5b7b1; }
+.nextbtn { width: 100%; padding: 15px; background: #2a5cd4; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; display: none; }
+.nextbtn.show { display: block; }
+.results { text-align: center; padding: 18px 8px; }
+.bigscore { font-size: 54px; font-weight: 800; }
+.passband { display: inline-block; padding: 6px 22px; border-radius: 30px; font-size: 15px; font-weight: 800; margin: 8px 0 14px; }
+.pb-pass { background: #e6f4ea; color: #1e7e34; }
+.pb-fail { background: #fdf1cc; color: #8a6202; }
+.rmsg { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.rsub { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 16px; }
+.rowbtns { display: flex; gap: 8px; }
+.rowbtns button { flex: 1; padding: 13px 8px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1.5px solid #2a5cd4; }
+.rb-solid { background: #2a5cd4; color: #fff; }
+.rb-line { background: #fff; color: #2a5cd4; }
+.reviewitem { text-align: left; background: #fff; border: 1px solid #e6e4dc; border-radius: 12px; padding: 13px; margin-bottom: 9px; }
+.reviewitem .rq { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.reviewitem .ra { font-size: 13px; color: #1e7e34; margin-bottom: 4px; }
+.reviewitem .re { font-size: 12.5px; color: #666; line-height: 1.5; }
+.fcard { background: #fff; border: 2px solid #ddd; border-radius: 18px; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 20px; text-align: center; margin-bottom: 12px; }
+.fcard .fhint { font-size: 12px; color: #aaa; margin-top: 14px; }
+.fcard .fmean { font-size: 15px; line-height: 1.6; color: #333; }
+.fcard .fname2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.fbtns { display: flex; gap: 8px; }
+.fbtns button { flex: 1; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; }
+.fb-no { background: #fce8e6; color: #c0392b; }
+.fb-yes { background: #e6f4ea; color: #1e7e34; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1a1a1a; color: #fff; padding: 12px 22px; border-radius: 30px; font-size: 14px; font-weight: 600; z-index: 100; opacity: 0; transition: opacity .3s; pointer-events: none; max-width: 90%; text-align: center; }
+.toast.show { opacity: 1; }
+.confetti { position: fixed; top: -12px; border-radius: 3px; z-index: 99; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .6; } }
+.topicpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.topicpick button { padding: 13px 8px; border-radius: 12px; border: 1.5px solid #ddd; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; color: #444; line-height: 1.35; }
+.topicpick button small { display: block; font-weight: 500; color: #999; font-size: 11px; margin-top: 2px; }
+.numtable { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.numtable td { padding: 7px 6px; border-bottom: 1px solid #eee; color: #444; }
+.numtable td:first-child { font-weight: 800; color: #2a5cd4; width: 74px; }
+.exitlink { background: none; border: none; color: #999; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; margin-bottom: 10px; padding: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="topnav">
+  <button class="nav-btn active" data-tab="home" onclick="nav('home',this)"><span class="ni">&#127968;</span>Home</button>
+  <button class="nav-btn" data-tab="study" onclick="nav('study',this)"><span class="ni">&#128218;</span>Study</button>
+  <button class="nav-btn" data-tab="signs" onclick="nav('signs',this)"><span class="ni">&#128678;</span>Signs</button>
+  <button class="nav-btn" data-tab="practice" onclick="nav('practice',this)"><span class="ni">&#9999;&#65039;</span>Practice</button>
+  <button class="nav-btn" data-tab="test" onclick="nav('test',this)"><span class="ni">&#127919;</span>Test</button>
+</div>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div style="font-size:26px">&#127775;&#128663;&#127775;</div>
+    <h1>Your Driver's License Study Coach</h1>
+    <p>Washington State knowledge test &middot; 40 questions &middot; 32 correct to pass</p>
+    <div class="hstats">
+      <div class="hstat"><b id="hPoints">0</b><span>points</span></div>
+      <div class="hstat"><b id="hStreak">0</b><span>day streak</span></div>
+      <div class="hstat"><b id="hAnswered">0</b><span>answered</span></div>
+      <div class="hstat"><b id="hBest">&ndash;</b><span>best test</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-blue">Today's plan</div>
+    <h3>15 minutes a day wins this</h3>
+    <p>1&#65039;&#8283; Read one Study topic &nbsp;&#8594;&nbsp; 2&#65039;&#8283; Flip 10 sign flashcards &nbsp;&#8594;&nbsp; 3&#65039;&#8283; Take a quick 10-question quiz.<br><br>
+    When your topic bars below are mostly green and you can pass the Test Simulator twice in a row, you are ready for the real thing.</p>
+  </div>
+
+  <div class="stitle">Your topic mastery</div>
+  <div class="card"><div class="mastery" id="masteryArea"></div>
+  <p style="font-size:12px;color:#999;margin-top:6px">Bars fill up as you answer practice questions correctly. Aim for 80%+ on every topic.</p></div>
+
+  <div class="stitle">Badges</div>
+  <div class="badges" id="badgeArea"></div>
+
+  <div class="stitle">Test-day game plan</div>
+  <div class="card">
+    <div class="tag tag-green">The night before</div>
+    <ul>
+      <li>Do one last Test Simulator run, then <strong>stop studying</strong> and relax</li>
+      <li>Get real sleep — a rested brain remembers much better</li>
+      <li>Lay out what to bring: permit/ID, glasses if needed, payment</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag tag-blue">During the test</div>
+    <ul>
+      <li>The test is <strong>not timed</strong> — breathe, slow down, there is no rush</li>
+      <li><strong>Read all the answers</strong> before choosing — the best one is often last</li>
+      <li>Cross out the silly answers first. Usually 2 are clearly wrong</li>
+      <li>Watch for words like <strong>always, never, only</strong> — they usually mark wrong answers</li>
+      <li>Your first instinct is usually right. Don't change answers unless you're sure</li>
+      <li>You can miss <strong>8 whole questions</strong> and still pass. A few hard ones won't sink you</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag tag-amber">If your brain freezes</div>
+    <ul>
+      <li>Skip it, breathe 3 slow breaths, come back to it at the end</li>
+      <li>Picture yourself in the car: "What would the safest driver do?" That answer is almost always correct</li>
+      <li>When two answers seem right, pick the <strong>safer, slower, more careful</strong> one</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag tag-red">A note just for you</div>
+    <p style="line-height:1.7">Three tries doesn't mean you can't do this — it means you haven't quit. That's the exact trait that makes a great driver. Study a little every day, use the Listen button when reading feels hard, and practice until the Test tab says PASS twice in a row. Then walk in knowing you've already passed it — you're just doing it one more time where they can see. &#127775;</p>
+  </div>
+</div>
+
+<!-- ============ STUDY ============ -->
+<div id="study" class="section">
+  <div class="tipbox">&#128161; Read one topic at a time. The purple boxes are memory tricks — say them out loud, they stick better that way!</div>
+
+  <div class="card">
+    <div class="tag tag-blue">Speed limits</div>
+    <h3>How fast can you go?</h3>
+    <table class="numtable">
+      <tr><td>20 mph</td><td>School zones, when children are present or lights flash</td></tr>
+      <tr><td>25 mph</td><td>City and town streets (unless posted otherwise)</td></tr>
+      <tr><td>50 mph</td><td>County roads (unless posted otherwise)</td></tr>
+      <tr><td>60 mph</td><td>State highways (unless posted otherwise)</td></tr>
+      <tr><td>70 mph</td><td>Fastest posted freeway speed in WA</td></tr>
+    </table>
+    <p style="margin-top:8px"><strong>The basic speed rule:</strong> never drive faster than is safe for conditions. You can get a ticket doing the posted limit if it's icy or foggy!</p>
+    <div class="trick">&#129504; "20 by the school, 25 in town, 50 in the county, 60 on the highway." Count up: 20-25-50-60.</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-green">Following distance</div>
+    <h3>The 4-second rule</h3>
+    <ul>
+      <li>Washington teaches: stay at least <strong>4 seconds</strong> behind the car ahead</li>
+      <li>How to count it: when the car ahead passes a sign or pole, count "one-Mississippi, two-Mississippi, three-Mississippi, four-Mississippi." If you reach the sign before you finish — back off</li>
+      <li>Rain, snow, fog, or night? <strong>Add more seconds</strong></li>
+      <li>Behind big trucks or motorcycles? More space too</li>
+    </ul>
+    <div class="trick">&#129504; "FOUR on the floor" — 4 Mississippis between you and them. Bad weather? Double your Mississippis.</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-amber">Right of way</div>
+    <h3>Who goes first?</h3>
+    <ul>
+      <li><strong>4-way stop:</strong> first to stop = first to go. Arrived at the same time? The driver on the <strong>RIGHT</strong> goes first</li>
+      <li><strong>No signs at all?</strong> Same rule — yield to the driver on your right</li>
+      <li><strong>Turning left?</strong> Yield to all oncoming traffic</li>
+      <li><strong>Roundabout:</strong> yield to traffic already circling (it comes from your left)</li>
+      <li><strong>Leaving a driveway, alley, or parking lot:</strong> yield to everyone — sidewalk walkers AND street traffic</li>
+      <li><strong>Emergency vehicle, lights and siren:</strong> pull to the RIGHT edge and stop</li>
+      <li><strong>Transit bus signaling to pull out:</strong> in WA, you must let it back in</li>
+    </ul>
+    <div class="trick">&#129504; Tie at a stop sign? "RIGHT goes RIGHT away."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-amber">School buses</div>
+    <h3>Red flashing lights = everybody stops</h3>
+    <ul>
+      <li>Bus stops with <strong>red lights flashing and stop paddle out</strong>: traffic in BOTH directions must stop</li>
+      <li>Exception: if you're coming the <strong>other way</strong> on a road with <strong>3 or more marked lanes</strong>, or a divided highway with a median — you may keep going (carefully)</li>
+      <li>Stay stopped until the red lights turn off</li>
+    </ul>
+    <div class="trick">&#129504; "Red and out? Don't go about." Kids dart — always assume one is about to run.</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-red">Alcohol and drugs</div>
+    <h3>The DUI numbers</h3>
+    <table class="numtable">
+      <tr><td>0.08%</td><td>DUI limit for drivers 21 and older</td></tr>
+      <tr><td>0.02%</td><td>DUI limit if you're UNDER 21 — basically zero</td></tr>
+    </table>
+    <ul style="margin-top:8px">
+      <li>Marijuana and even some <strong>prescription or cold medicines</strong> count too — "affected by any drug" is a DUI</li>
+      <li>Refuse the breath test? Your license is taken away automatically (implied consent)</li>
+      <li>Only <strong>TIME</strong> sobers you up. Coffee, cold showers, and food do not work</li>
+      <li>A 12 oz beer = 5 oz glass of wine = 1.5 oz shot. Same alcohol!</li>
+    </ul>
+    <div class="trick">&#129504; "Under 21? Point-oh-TWO. One drink and you're through." And: "Only TIME takes wine."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-blue">Phones and distraction</div>
+    <h3>Washington's E-DUI law</h3>
+    <ul>
+      <li><strong>Holding</strong> a phone while driving = illegal. Even at a red light!</li>
+      <li>Texting, scrolling, watching videos = illegal</li>
+      <li>Fine: <strong>$136</strong> first time, <strong>$234</strong> if it happens again within 5 years</li>
+      <li>Hands-free (mounted phone, one-touch, Bluetooth) is OK for adults</li>
+      <li><strong>Teen drivers with an intermediate license: NO phone at all</strong> — not even hands-free (except to call 911)</li>
+    </ul>
+    <div class="trick">&#129504; "If it's in your hand, it's banned."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-purple">Teen driver rules (intermediate license)</div>
+    <h3>Your first year of driving</h3>
+    <ul>
+      <li><strong>First 6 months:</strong> no passengers under 20 — except your immediate family</li>
+      <li><strong>After 6 months:</strong> up to 3 passengers under 20</li>
+      <li><strong>First 12 months:</strong> no driving between <strong>1 a.m. and 5 a.m.</strong> unless a licensed driver 25+ is with you</li>
+      <li><strong>No phone use at all</strong> while driving — not even hands-free (911 emergencies excepted)</li>
+      <li>Tickets or violations can delay your full license</li>
+    </ul>
+    <div class="trick">&#129504; "6 months solo, 1 to 5 no-go, phone stays stowed."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-green">Headlights</div>
+    <h3>When lights must be on</h3>
+    <ul>
+      <li>From <strong>a half hour after sunset</strong> to <strong>a half hour before sunrise</strong></li>
+      <li>Any time you can't clearly see people or cars <strong>1,000 feet</strong> ahead</li>
+      <li>Rain, fog, snow — turn them on (it helps others see YOU)</li>
+      <li>In fog use <strong>LOW beams</strong> — high beams bounce back and blind you</li>
+      <li>Dim your high beams within <strong>500 ft</strong> of an oncoming car and <strong>300 ft</strong> when following someone</li>
+    </ul>
+    <div class="trick">&#129504; "Half hour after sunset, lights on. Fog? Go LOW." Dim: "500 coming, 300 chasing."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-amber">Passing, lanes and turns</div>
+    <h3>Moving around other cars</h3>
+    <ul>
+      <li>Pass on the <strong>left</strong>. Passing on the right is OK only when the car ahead is turning left, or on multi-lane roads</li>
+      <li><strong>Solid yellow line on your side = no passing</strong>. Broken (dashed) yellow = you may pass when clear</li>
+      <li>Never pass within <strong>100 feet</strong> of an intersection or railroad crossing</li>
+      <li>After passing, return when you can see <strong>both headlights</strong> of the passed car in your mirror</li>
+      <li>Signal at least <strong>100 feet</strong> before any turn</li>
+      <li>Every lane change: signal &#8594; mirrors &#8594; <strong>look over your shoulder</strong> (blind spot!)</li>
+      <li>The center two-way left-turn lane is for <strong>left turns only</strong> — never for driving along or passing</li>
+      <li>Missed your freeway exit? <strong>Go to the next one.</strong> Never back up or U-turn on a freeway</li>
+    </ul>
+    <div class="trick">&#129504; Hand signals: "OUT = left, UP = right, DOWN = slow down." (Left arm out the window.)</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-red">Parking — the number ladder</div>
+    <h3>How far away must you park?</h3>
+    <table class="numtable">
+      <tr><td>15 feet</td><td>from a fire hydrant</td></tr>
+      <tr><td>20 feet</td><td>from a crosswalk</td></tr>
+      <tr><td>30 feet</td><td>from a stop sign, yield sign, or traffic signal</td></tr>
+      <tr><td>50 feet</td><td>from a railroad crossing</td></tr>
+    </table>
+    <ul style="margin-top:8px">
+      <li>Parallel park within <strong>12 inches</strong> of the curb</li>
+      <li>Never park: on a sidewalk, in front of a driveway, in a fire lane, on a bridge, in a tunnel, or in a disabled spot without a placard</li>
+    </ul>
+    <div class="trick">&#129504; The ladder: <strong>15 &#8594; 20 &#8594; 30 &#8594; 50</strong>. "Hydrant, crosswalk, stop sign, train."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-red">Parking on hills</div>
+    <h3>Which way do the wheels go?</h3>
+    <ul>
+      <li><strong>Downhill</strong> (curb or not): turn wheels <strong>toward</strong> the curb / edge of road</li>
+      <li><strong>Uphill WITH a curb:</strong> turn wheels <strong>AWAY</strong> from the curb — the car rolls back into the curb and stops</li>
+      <li><strong>Uphill, NO curb:</strong> turn wheels <strong>toward the edge</strong> of the road</li>
+      <li>Always set the parking brake</li>
+    </ul>
+    <div class="trick">&#129504; "Up, up and AWAY" — uphill with a curb is the ONLY time wheels point away. Everything else: toward the edge.</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-blue">Railroad crossings</div>
+    <h3>Never race a train</h3>
+    <ul>
+      <li>When lights flash or the gate is down: stop <strong>15 to 50 feet</strong> from the tracks</li>
+      <li>Wait until lights stop AND the gate is fully up — there may be a second train!</li>
+      <li>Never stop ON the tracks, even in backed-up traffic</li>
+      <li>Stalled on the tracks and a train is coming? <strong>Everyone OUT immediately.</strong> Run at an angle <strong>toward</strong> the train and away from the tracks (so flying debris misses you)</li>
+    </ul>
+    <div class="trick">&#129504; "Run TOWARD the train, AWAY from the tracks" — sounds backwards, saves your life.</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-green">Sharing the road</div>
+    <h3>Bikes, walkers, motorcycles, trucks</h3>
+    <ul>
+      <li><strong>Bicycles:</strong> give at least <strong>3 feet</strong> when passing (or change lanes fully). Check for bikes on your right before turning right!</li>
+      <li><strong>Pedestrians:</strong> EVERY intersection is a crosswalk, painted or not. A person with a white cane or guide dog ALWAYS has the right of way</li>
+      <li><strong>Motorcycles:</strong> get a full lane. They're small and easy to miss — look twice</li>
+      <li><strong>Big trucks:</strong> if you can't see the driver's mirror, the driver can't see YOU. Never cut in front — they need far more room to stop</li>
+      <li><strong>Move Over law:</strong> emergency or work vehicle on the shoulder with lights flashing? Move over a lane — or slow way down if you can't</li>
+    </ul>
+    <div class="trick">&#129504; "3 feet for 2 wheels." And for trucks: "Can't see their face? Give them space."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-purple">Emergencies</div>
+    <h3>When things go wrong</h3>
+    <ul>
+      <li><strong>Skidding:</strong> ease off the gas and <strong>steer where you want to go</strong>. Don't slam the brakes</li>
+      <li><strong>Hydroplaning</strong> (tires floating on water): ease off the gas, hold the wheel straight. No hard braking</li>
+      <li><strong>Tire blowout:</strong> grip the wheel hard, ease off the gas, brake gently once you're under control</li>
+      <li><strong>Brakes fail:</strong> pump the brake pedal, downshift, use the parking brake gently, steer somewhere safe</li>
+      <li><strong>Stuck gas pedal:</strong> shift to neutral, brake, pull off the road</li>
+      <li><strong>Oncoming headlights blinding you:</strong> look toward the RIGHT edge of your lane</li>
+      <li><strong>Sleepy:</strong> the only cure is sleep. Pull over. Coffee and loud music don't fix it</li>
+    </ul>
+    <div class="trick">&#129504; Skid? "Look where you WANT to go, and your hands will follow."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-blue">Seat belts and kids</div>
+    <h3>Buckle up — it's the law</h3>
+    <ul>
+      <li>Everyone in the car must wear a seat belt</li>
+      <li>The driver is responsible for all passengers <strong>under 16</strong></li>
+      <li>Kids <strong>under 13</strong> ride in the back seat when practical</li>
+      <li>A seat belt is your single best protection in a crash</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-amber">Weather wisdom</div>
+    <h3>Rain, ice and fog</h3>
+    <ul>
+      <li>Roads are <strong>most slippery when rain first starts</strong> — oil floats up before washing away</li>
+      <li><strong>Bridges and overpasses freeze first</strong> — before the rest of the road</li>
+      <li>Fog: slow down, LOW beams, use the right edge line as your guide</li>
+      <li>At night never "overdrive" your headlights — you must be able to stop within the distance you can see</li>
+    </ul>
+    <div class="trick">&#129504; "First rain = grease. Bridges freeze. Fog goes low."</div>
+  </div>
+
+  <div class="card">
+    <div class="tag tag-red">If you're in a collision</div>
+    <h3>What the law requires</h3>
+    <ul>
+      <li>STOP. Leaving is a crime (hit and run)</li>
+      <li>Help anyone hurt, call 911 if needed</li>
+      <li>Exchange name, address, insurance, and license info</li>
+      <li>Hit a parked car and the owner isn't there? Leave a <strong>note</strong> with your name and address — and report it</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ SIGNS ============ -->
+<div id="signs" class="section">
+  <div class="tipbox">&#128678; The test loves signs. Learn the <strong>SHAPE + COLOR</strong> first — you can answer many questions without reading a word!<br><br>
+  <strong>Red</strong> = stop/don't &middot; <strong>Yellow diamond</strong> = warning &middot; <strong>Orange</strong> = road work &middot; <strong>White rectangle</strong> = the law &middot; <strong>Pentagon</strong> = school &middot; <strong>Round</strong> = railroad &middot; <strong>Pennant</strong> = no passing</div>
+
+  <button class="bigbtn bb-blue" onclick="startFlash()">&#127183; Flashcard drill<small>Flip through every sign until you know them cold</small></button>
+
+  <div id="flashArea" style="display:none">
+    <button class="exitlink" onclick="endFlash()">&#8592; back to sign gallery</button>
+    <div class="qcount" id="fcount" style="margin-bottom:8px"></div>
+    <div class="fcard" id="fcard" onclick="flipCard()"></div>
+    <div class="fbtns" id="fbtns" style="display:none">
+      <button class="fb-no" onclick="flashAnswer(false)">&#128260; Still learning</button>
+      <button class="fb-yes" onclick="flashAnswer(true)">&#9989; Got it!</button>
+    </div>
+  </div>
+
+  <div id="galleryArea">
+    <div class="stitle">Tap any sign to learn it</div>
+    <div class="sign-grid" id="signGrid"></div>
+  </div>
+</div>
+
+<!-- ============ PRACTICE ============ -->
+<div id="practice" class="section">
+  <div id="pMenu">
+    <div class="tipbox">&#9999;&#65039; Practice mode explains every answer right away — the fastest way to learn. Wrong answers get saved so you can drill them later.</div>
+    <button class="bigbtn bb-blue" onclick="startPractice('quick')">&#9889; Quick quiz — 10 questions<small>A random mix. Perfect for a daily session</small></button>
+    <button class="bigbtn bb-white" onclick="startPractice('missed')">&#128260; Fix my misses — <span id="missCount">0</span> waiting<small>Re-try every question you've gotten wrong</small></button>
+    <div class="stitle">Or drill one topic</div>
+    <div class="topicpick" id="topicPick"></div>
+  </div>
+  <div id="pQuiz" style="display:none">
+    <button class="exitlink" onclick="exitPractice()">&#8592; quit this quiz</button>
+    <div class="qbar"><div class="qfill" id="pFill" style="width:0%"></div></div>
+    <div class="qhead">
+      <span class="qcount" id="pCount"></span>
+      <button class="listen" onclick="speakCurrent()">&#128266; Listen</button>
+    </div>
+    <div class="qtext" id="pQ"></div>
+    <div class="opts" id="pOpts"></div>
+    <div class="fb" id="pFb"></div>
+    <button class="nextbtn" id="pNext" onclick="pNextQ()">Next &#8594;</button>
+  </div>
+  <div id="pDone" style="display:none"></div>
+</div>
+
+<!-- ============ TEST ============ -->
+<div id="test" class="section">
+  <div id="tMenu">
+    <div class="tipbox">&#127919; This works exactly like the real Washington knowledge test: <strong>40 questions, no hints, no feedback until the end. 32 correct = PASS.</strong> It's not timed — just like the real one. When you can pass this twice in a row, book the real test!</div>
+    <button class="bigbtn bb-blue" onclick="startTest()">&#127937; Start the test simulator<small>40 questions &middot; need 32 to pass &middot; untimed</small></button>
+    <div class="card">
+      <h3>&#128202; Your test history</h3>
+      <p id="tHistory">No tests taken yet. You've got this!</p>
+    </div>
+  </div>
+  <div id="tQuiz" style="display:none">
+    <button class="exitlink" onclick="exitTest()">&#8592; quit (progress not saved)</button>
+    <div class="qbar"><div class="qfill" id="tFill" style="width:0%"></div></div>
+    <div class="qhead">
+      <span class="qcount" id="tCount"></span>
+      <button class="listen" onclick="speakCurrent()">&#128266; Listen</button>
+    </div>
+    <div class="qtext" id="tQ"></div>
+    <div class="opts" id="tOpts"></div>
+  </div>
+  <div id="tDone" style="display:none"></div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= QUESTION BANK ================= */
+var CATS = {
+  signs:  "Signs, signals & lines",
+  row:    "Right of way",
+  speed:  "Speed & space",
+  alcohol:"Alcohol & drugs",
+  park:   "Parking & stopping",
+  lanes:  "Lanes, passing & turns",
+  share:  "Sharing the road",
+  emerg:  "Emergencies & weather",
+  safe:   "Safety & the law"
+};
+
+var Q = [
+/* ---- SIGNS, SIGNALS & LINES ---- */
+{c:"signs", q:"An eight-sided (octagon) red sign always means:", o:["Slow down and look","Come to a complete stop","Yield to traffic","Stop only if cars are coming"], a:1, e:"The octagon shape is ONLY used for stop signs. Complete stop, every time — even if the road looks empty."},
+{c:"signs", q:"A downward-pointing triangle sign means:", o:["Stop completely","No passing","Slow down and give the right of way","Railroad ahead"], a:2, e:"The triangle is a YIELD sign — slow down and let others go first. Stop only if you need to."},
+{c:"signs", q:"Yellow diamond-shaped signs are used to:", o:["List the speed limit","Warn you about hazards ahead","Give directions to cities","Mark no-passing zones"], a:1, e:"Yellow diamond = warning. Curve ahead, deer crossing, merge — something to watch for."},
+{c:"signs", q:"A five-sided (pentagon) sign means you are near:", o:["A hospital","A school","A railroad","Road construction"], a:1, e:"Pentagon = school zone or school crossing. Slow down and watch for kids."},
+{c:"signs", q:"A round yellow sign with an X and the letters R R means:", o:["Road closed ahead","Railroad crossing ahead","Rest area","Rough road"], a:1, e:"The round shape is used only for railroad advance warning. Slow down, look, and listen."},
+{c:"signs", q:"A sideways triangle (pennant) sign on the left side of the road means:", o:["No passing zone","Yield ahead","One way street","Keep right"], a:0, e:"The pennant shape marks the start of a NO PASSING zone. It's the only sign posted on the left."},
+{c:"signs", q:"Orange signs and cones mean:", o:["School zone","Construction or work zone ahead","Hospital zone","Detour for trucks only"], a:1, e:"Orange = road work. Slow down and expect workers and lane changes. Fines often double there."},
+{c:"signs", q:"White rectangular signs (like SPEED LIMIT 60) tell you:", o:["Helpful suggestions","Laws you must obey","Directions to places","Upcoming hazards"], a:1, e:"White rectangles are regulatory signs — they ARE the law, not a suggestion."},
+{c:"signs", q:"The DO NOT ENTER sign is telling you:", o:["The road is closed for construction","Traffic comes toward you here — don't drive in","Trucks are not allowed","Parking is not allowed"], a:1, e:"You'd be driving into oncoming traffic — often a freeway off-ramp. Never enter."},
+{c:"signs", q:"You see a WRONG WAY sign facing you. You should:", o:["Speed up to get through quickly","Pull over and turn around safely","Continue slowly with flashers on","Honk and keep going"], a:1, e:"You're headed into oncoming traffic. Pull to the side immediately and turn around when safe."},
+{c:"signs", q:"An orange triangle on the back of a vehicle means it:", o:["Is carrying explosives","Travels 25 mph or slower","Is a student driver","Makes wide turns"], a:1, e:"That's the slow-moving vehicle emblem — farm equipment, for example. Be patient and pass only when legal and safe."},
+{c:"signs", q:"A traffic light is flashing RED. You should:", o:["Slow down and proceed with caution","Treat it like a stop sign","Wait until it turns green","Treat it like a yield sign"], a:1, e:"Flashing red = stop sign. Come to a full stop, then go when it's safe."},
+{c:"signs", q:"A traffic light is flashing YELLOW. You should:", o:["Stop and wait for green","Slow down and proceed with caution","Stop, then go","Speed up before it turns red"], a:1, e:"Flashing yellow = caution. Slow down, look carefully, and continue when safe."},
+{c:"signs", q:"The light turns steady yellow as you approach. You should:", o:["Speed up to beat the red","Stop if you can do so safely","Always slam the brakes","Honk to warn others"], a:1, e:"Steady yellow means the light is about to turn red. Stop if you can safely — if you're too close to stop safely, continue through carefully."},
+{c:"signs", q:"A GREEN ARROW pointing left means:", o:["You may turn left — oncoming traffic is stopped","Turn left only if no cars are coming","Left turns are never allowed","Yield, then turn"], a:0, e:"A green arrow is a PROTECTED turn — oncoming traffic has a red light. Still check for pedestrians and red-light runners."},
+{c:"signs", q:"A steady RED ARROW pointing left means:", o:["Turn left carefully","Stop — do not turn left","Yield before turning left","The signal is broken"], a:1, e:"A red arrow means the movement it points to must stop. Wait for the arrow or light to change."},
+{c:"signs", q:"A broken (dashed) yellow line on your side of the center line means:", o:["No passing anytime","You may pass when it's safe and clear","Passing allowed only at night","The lane is for carpools"], a:1, e:"Dashed yellow = passing allowed when the way is clear. Solid yellow on your side = no passing."},
+{c:"signs", q:"Two solid yellow lines down the center of the road mean:", o:["Passing allowed in both directions","No passing in either direction","Passing allowed for the faster car","The road is one-way"], a:1, e:"Double solid yellow: nobody passes. You may still turn left across them into a driveway."},
+{c:"signs", q:"Yellow lines separate:", o:["Traffic moving in the same direction","Traffic moving in opposite directions","Bike lanes from car lanes","Parking from driving lanes"], a:1, e:"Yellow = opposite directions. White = same direction. Easy to remember: yellow is the warmer, 'watch out' color."},
+{c:"signs", q:"White dashed lines between lanes mean the traffic is:", o:["Moving in opposite directions","Moving in the same direction","Not allowed to change lanes","In a construction zone"], a:1, e:"White lines separate lanes going the SAME way. Dashed = lane changes allowed."},
+{c:"signs", q:"At a red light with no NO TURN ON RED sign, you may turn right:", o:["Without slowing down","After a complete stop, when the way is clear","Only when a green arrow shows","Never"], a:1, e:"Right on red is allowed in WA — but only AFTER a full stop, and after yielding to pedestrians and traffic."},
+{c:"signs", q:"A yellow diamond sign showing a curvy arrow warns of:", o:["A slippery road","Winding road ahead","Lane ends","Divided highway"], a:1, e:"Curvy arrow = winding road. Slow down before the curves, not in the middle of them."},
+
+/* ---- RIGHT OF WAY ---- */
+{c:"row", q:"Two cars reach a 4-way stop at the same time. Who goes first?", o:["The car on the left","The car on the right","The bigger vehicle","Whoever honks first"], a:1, e:"Tie at a stop? The driver on the RIGHT goes first. 'Right goes right away.'"},
+{c:"row", q:"At a 4-way stop, the general rule is:", o:["Fastest car goes first","First to stop is first to go","Cars going straight always go first","Trucks go first"], a:1, e:"It works like a line at a store: first to arrive and stop, first to go."},
+{c:"row", q:"At an intersection with NO signs or signals, you should:", o:["Speed through before others arrive","Yield to vehicles coming from your right","Always stop completely","Yield to vehicles on your left"], a:1, e:"Uncontrolled intersection = same rule as a tie: yield to the right."},
+{c:"row", q:"You're turning LEFT at a green light (no arrow). You must:", o:["Go before oncoming cars — you have the green","Yield to oncoming traffic and pedestrians first","Wait for the light to turn yellow","Honk, then turn"], a:1, e:"A plain green light does NOT protect your left turn. Oncoming traffic goes first."},
+{c:"row", q:"An ambulance approaches with lights and siren on. You should:", o:["Speed up and get out of its path","Pull to the right edge of the road and stop","Stop exactly where you are, even mid-intersection","Pull to the left"], a:1, e:"Pull RIGHT and stop — but never stop inside an intersection; clear it first, then pull over."},
+{c:"row", q:"When leaving a driveway, alley, or parking lot, you must yield to:", o:["Only cars on the street","Only pedestrians","Pedestrians on the sidewalk AND all street traffic","Nobody, if you signal"], a:2, e:"Everyone has the right of way over you — sidewalk walkers first, then street traffic."},
+{c:"row", q:"Entering a roundabout, you yield to:", o:["Traffic already in the circle, coming from your left","Traffic entering from your right","Nobody — entering traffic has priority","Only trucks and buses"], a:0, e:"Traffic already circling has the right of way. It comes from your left. Wait for a gap, then enter."},
+{c:"row", q:"A pedestrian is crossing at a corner with NO painted crosswalk. You:", o:["Have the right of way","Must yield — every intersection is a legal crosswalk","Should honk so they hurry","Only stop if they're halfway across"], a:1, e:"In Washington, every intersection is a crosswalk, painted or not. Pedestrians win."},
+{c:"row", q:"A person with a white cane or guide dog is at the corner. You must:", o:["Proceed if they haven't stepped out","Always stop and yield to them","Honk to let them know you're there","Wave them across"], a:1, e:"A white cane or guide dog means the person is blind or low-vision. They ALWAYS have the right of way. Never honk — it's confusing and scary."},
+{c:"row", q:"When merging onto a freeway, you should:", o:["Stop at the end of the ramp and wait","Match the speed of freeway traffic and merge into a gap","Merge slowly — freeway traffic must let you in","Use your hazard lights"], a:1, e:"Speed up on the ramp to match traffic, find your gap, and glide in. Freeway traffic has the right of way — but stopping on a ramp is dangerous."},
+{c:"row", q:"A school bus ahead (opposite direction, two-lane road) has red lights flashing. You:", o:["May pass slowly at 10 mph","Must stop until the red lights stop flashing","Only stop if kids are visible","Honk and proceed"], a:1, e:"On a two-lane road, BOTH directions stop for flashing red bus lights. Stay stopped until they turn off."},
+{c:"row", q:"When do you NOT have to stop for a school bus with red lights flashing?", o:["When you're in a hurry","When traveling the opposite direction on a road with 3+ marked lanes","When no children are visible","When the bus is turning"], a:1, e:"Oncoming traffic keeps going only if the road has 3 or more marked lanes (or a divided median). Behind the bus, you ALWAYS stop."},
+{c:"row", q:"A transit bus signals to pull back into traffic. Washington law says you:", o:["Speed up so it merges behind you","Must yield and let the bus in","May ignore the signal","Should honk first"], a:1, e:"WA law requires drivers to yield to buses re-entering traffic. Ease off and let it in."},
+{c:"row", q:"The light is green but traffic is backed up across the intersection. You should:", o:["Enter and wait in the middle","Wait until you can cross all the way through","Honk until traffic moves","Drive around through the crosswalk"], a:1, e:"Don't 'block the box.' Enter only when you can make it completely across — even on green."},
+
+/* ---- SPEED & SPACE ---- */
+{c:"speed", q:"The Washington Driver Guide says to follow at least how far behind the car ahead?", o:["1 second","2 seconds","4 seconds","10 seconds"], a:2, e:"Washington teaches the 4-second rule. Count 'one-Mississippi... four-Mississippi' from when the car ahead passes a marker."},
+{c:"speed", q:"In rain, fog, or snow, your following distance should be:", o:["The same as usual","Shorter, to see the car ahead","Longer than 4 seconds","Exactly 2 seconds"], a:2, e:"Slippery roads = longer stopping distance. Add Mississippis in bad weather."},
+{c:"speed", q:"Unless posted otherwise, the speed limit on city streets in WA is:", o:["20 mph","25 mph","30 mph","35 mph"], a:1, e:"25 mph is the default in cities and towns unless a sign says different."},
+{c:"speed", q:"The speed limit in a school zone when children are present is:", o:["15 mph","20 mph","25 mph","30 mph"], a:1, e:"20 mph when children are present or the beacon is flashing. Fines double here, and kids are unpredictable."},
+{c:"speed", q:"Unless posted otherwise, the limit on state highways is:", o:["50 mph","55 mph","60 mph","70 mph"], a:2, e:"60 mph is the default on state highways. Watch the signs — posted limits win."},
+{c:"speed", q:"It's icy and foggy. Can you get a ticket for driving exactly the posted limit?", o:["No — the posted limit is always legal","Yes — you must never drive faster than is safe for conditions","Only on freeways","Only if you crash"], a:1, e:"That's the basic speed rule: conditions set the real limit. Posted speed is for GOOD conditions."},
+{c:"speed", q:"A driver is tailgating you closely. The best move is to:", o:["Brake hard to warn them","Speed up","Slow down gradually or change lanes to let them pass","Turn on your hazards"], a:2, e:"Don't fight a tailgater. Ease off or move over and let them go — and add space in front of you so you never brake suddenly."},
+{c:"speed", q:"While another car is passing you, you should:", o:["Speed up a little","Keep a steady speed or slow slightly","Move to the shoulder","Flash your lights"], a:1, e:"Make the pass easy and short: hold steady or ease off slightly. Speeding up is dangerous and rude."},
+{c:"speed", q:"Driving much slower than the flow of freeway traffic is:", o:["Always the safest choice","Dangerous — it can cause crashes","Required in the right lane","Fine if your hazards are on"], a:1, e:"Big speed differences cause crashes. Keep near the flow (within the limit) and stay right if slower."},
+{c:"speed", q:"Your total stopping distance is made up of:", o:["Braking distance only","Thinking (reaction) distance + braking distance","Following distance + speed","The length of your car"], a:1, e:"First your brain must notice and react (you travel far in that time!), THEN the brakes do their work."},
+{c:"speed", q:"If you double your speed from 25 to 50 mph, your braking distance:", o:["Doubles","Stays the same","Becomes about four times longer","Gets slightly longer"], a:2, e:"Braking distance grows with the SQUARE of speed. Double the speed = roughly 4x the distance to stop."},
+{c:"speed", q:"The road is most slippery:", o:["After hours of heavy rain","Just after rain begins","At noon on dry days","Only below freezing"], a:1, e:"The first minutes of rain float the oil and grime on top of the road — grease city. Extra careful when it just starts."},
+{c:"speed", q:"Which freezes FIRST in cold weather?", o:["Hilly roads","Bridges and overpasses","Roads under trees","Gravel roads"], a:1, e:"Bridges have cold air above AND below, so they ice over before regular roads. Ease off the gas on bridges in winter."},
+{c:"speed", q:"When following a large truck, you should stay:", o:["Close, to draft and save gas","Farther back than for a car","In its blind spot where it's calm","Exactly 1 second behind"], a:1, e:"Trucks block your view and need huge stopping room. Drop back so you can see — and be seen."},
+
+/* ---- ALCOHOL & DRUGS ---- */
+{c:"alcohol", q:"For drivers 21 and older, the legal BAC limit is:", o:["0.05%","0.08%","0.10%","0.02%"], a:1, e:"0.08% or more = DUI for adults 21+. But impairment starts well below that."},
+{c:"alcohol", q:"For drivers UNDER 21, the BAC limit is:", o:["0.08%","0.05%","0.02%","There is no limit"], a:2, e:"Under 21 it's 0.02% — basically zero tolerance. One drink can put you over."},
+{c:"alcohol", q:"If you refuse a breath test when arrested for DUI:", o:["Nothing happens","You get a small fine","Your license is automatically suspended or revoked","You get a warning"], a:2, e:"By driving in WA you've already agreed to testing (implied consent). Refusing = automatic license loss, at least a year."},
+{c:"alcohol", q:"The ONLY thing that sobers a person up is:", o:["Black coffee","A cold shower","Time","Eating a big meal"], a:2, e:"Your liver works at its own pace — about one drink per hour. Coffee just makes a wide-awake drunk person."},
+{c:"alcohol", q:"Which has the MOST alcohol?", o:["A 12 oz beer","A 5 oz glass of wine","A 1.5 oz shot of liquor","They're all about the same"], a:3, e:"Standard servings of beer, wine, and liquor all contain about the same alcohol. 'Just beer' is not safer."},
+{c:"alcohol", q:"Alcohol affects your ___ first.", o:["Judgment","Vision","Balance","Reaction time"], a:0, e:"Judgment goes first — which is exactly what tells you whether you're OK to drive. That's why people 'feel fine.'"},
+{c:"alcohol", q:"An open container of alcohol in a car must be:", o:["Held by a passenger, not the driver","In the trunk or an area passengers can't reach","Under the seat","Capped between sips"], a:1, e:"Open alcohol can't be within reach of anyone in the passenger area. Trunk it."},
+{c:"alcohol", q:"Can prescription or over-the-counter medicine cause a DUI?", o:["No — only alcohol counts","No — only illegal drugs count","Yes — any drug that affects your driving counts","Only if mixed with alcohol"], a:2, e:"Cold medicine, sleep aids, anxiety meds — if it impairs you, it's a DUI. Read the labels."},
+{c:"alcohol", q:"Is it legal to drive after using marijuana?", o:["Yes, since it's legal in WA","Yes, if you wait 30 minutes","No — driving affected by marijuana is a DUI","Only with a medical card"], a:2, e:"Legal to buy does not mean legal to drive on. THC impairment is a DUI just like alcohol."},
+{c:"alcohol", q:"You spot a car ahead weaving across lanes at night. You should:", o:["Pass them quickly","Stay well back and keep your distance","Follow close and flash your lights","Pull alongside to check on them"], a:1, e:"Assume impaired. Drop way back, and have a passenger report it if possible. Never try to pass or confront."},
+{c:"alcohol", q:"Your ride home has been drinking. Your best move:", o:["Ride along but wear your seat belt","Find another ride — call a friend, family, or rideshare","Let them drive slowly on back roads","Take a nap in the back seat"], a:1, e:"Never get in. A different ride home is always cheaper than the alternative. Someone who loves you WILL come get you."},
+{c:"alcohol", q:"A designated driver is someone who:", o:["Had only one or two drinks","Drinks only beer","Has had ZERO alcohol","Feels the most sober"], a:2, e:"Designated = zero drinks. Not 'the least drunk person.'"},
+
+/* ---- PARKING & STOPPING ---- */
+{c:"park", q:"How close may you park to a fire hydrant?", o:["No closer than 15 feet","No closer than 10 feet","No closer than 20 feet","Right next to it, if quick"], a:0, e:"15 feet from a hydrant. Firefighters need room to hook up hoses fast."},
+{c:"park", q:"How close may you park to a crosswalk?", o:["5 feet","10 feet","20 feet","50 feet"], a:2, e:"20 feet from a crosswalk — so drivers can see people about to cross. Remember the ladder: 15-20-30-50."},
+{c:"park", q:"How close may you park to a stop sign or traffic signal?", o:["10 feet","20 feet","30 feet","50 feet"], a:2, e:"30 feet — parked cars near signs hide them from other drivers. Ladder: 15-20-30-50."},
+{c:"park", q:"How close may you park to a railroad crossing?", o:["15 feet","25 feet","50 feet","100 feet"], a:2, e:"50 feet from the tracks — the top of the ladder: hydrant 15, crosswalk 20, stop sign 30, railroad 50."},
+{c:"park", q:"Parking DOWNHILL next to a curb, turn your front wheels:", o:["Away from the curb","Toward the curb","Straight ahead","It doesn't matter with the brake on"], a:1, e:"Downhill = wheels toward the curb. If the car rolls, the curb stops it."},
+{c:"park", q:"Parking UPHILL with a curb, turn your front wheels:", o:["Toward the curb","Away from the curb","Straight ahead","Toward the closest tree"], a:1, e:"Uphill WITH a curb is the one weird one: wheels AWAY, so a rolling car backs into the curb and stops. 'Up, up and away.'"},
+{c:"park", q:"Parking on a hill with NO curb, turn your wheels:", o:["Away from the road edge","Toward the edge of the road","Straight","Either way"], a:1, e:"No curb to catch you — so aim the wheels toward the edge so the car rolls off the road, not into traffic."},
+{c:"park", q:"When you parallel park, your wheels must be within ___ of the curb.", o:["36 inches","24 inches","12 inches","6 inches"], a:2, e:"Within 12 inches — about one ruler. Any farther and you're blocking the lane."},
+{c:"park", q:"Which of these is ALWAYS illegal?", o:["Parking on a sidewalk","Parking in front of a driveway","Parking in a fire lane","All of these"], a:3, e:"All three, plus bridges, tunnels, and disabled spots without a placard."},
+{c:"park", q:"Before opening your door after street parking, you should:", o:["Open it fast so traffic sees it","Check your mirror and look back for bikes and cars","Honk once","Turn on your hazards"], a:1, e:"'Dooring' a cyclist is a real and serious crash. Mirror, shoulder check, THEN open slowly."},
+{c:"park", q:"Whenever you park on a hill you should always:", o:["Leave the car in neutral","Set the parking brake","Leave the engine running","Turn on your flashers"], a:1, e:"Parking brake every time on a hill — plus wheels turned the right way, plus Park (or in gear for a manual)."},
+{c:"park", q:"You may not stop or park on a bridge or in a tunnel because:", o:["It blocks the view and there's no escape room","It damages the bridge","Tolls are required","It's fine if quick"], a:0, e:"No shoulder, nowhere to go, and blocked sight lines. Emergencies only — and even then get out fast."},
+
+/* ---- LANES, PASSING & TURNS ---- */
+{c:"lanes", q:"On a two-lane road you normally pass:", o:["On the right shoulder","On the left","On whichever side is open","Only in curves where it's short"], a:1, e:"Pass on the left. The left is where drivers expect to be passed."},
+{c:"lanes", q:"When may you pass on the RIGHT?", o:["Never","When the car ahead is turning left and there's room to pass safely","Whenever the shoulder is paved","When you're in a hurry"], a:1, e:"Car ahead turning left, or on multi-lane roads — those are your pass-right situations. Never use the shoulder."},
+{c:"lanes", q:"You may NOT pass within ___ of an intersection or railroad crossing.", o:["50 feet","100 feet","200 feet","500 feet"], a:1, e:"100 feet. Too much can go wrong where roads cross — hidden cars, turning traffic, trains."},
+{c:"lanes", q:"After passing, move back to your lane when:", o:["You can see both headlights of the passed car in your mirror","The other driver honks","You've counted 2 seconds","You're 4 car lengths ahead"], a:0, e:"Both headlights in the mirror = enough room to return without cutting them off."},
+{c:"lanes", q:"The center lane marked with yellow lines on both sides (two-way left turn lane) is for:", o:["Passing slower traffic","Left turns only, from either direction","Carpool vehicles","Emergency vehicles only"], a:1, e:"Left turns only. Enter it just before your turn — never cruise along in it or use it to pass."},
+{c:"lanes", q:"You must signal at least ___ before turning.", o:["25 feet","50 feet","100 feet","300 feet"], a:2, e:"100 feet minimum. Signals tell everyone your plan BEFORE you act — that's the whole point."},
+{c:"lanes", q:"Make a right turn from:", o:["Any lane going your way","The lane closest to the curb, into the nearest lane","The center of the road","The left lane, swinging wide"], a:1, e:"Right turns: stay tight. Closest lane to closest lane. Swinging wide invites someone into your gap."},
+{c:"lanes", q:"Before changing lanes, you should signal, check mirrors, and:", o:["Honk politely","Look over your shoulder to check the blind spot","Speed up first","Flash your lights"], a:1, e:"Mirrors miss a car-sized zone beside you. The over-the-shoulder head check is what saves you."},
+{c:"lanes", q:"You missed your freeway exit. You should:", o:["Stop and back up on the shoulder","Make a careful U-turn","Take the next exit and come back","Cut across the grass median"], a:2, e:"Never stop, back up, or U-turn on a freeway — those cause horrific crashes. Next exit, no big deal."},
+{c:"lanes", q:"When exiting a freeway, slow down:", o:["While still in the main travel lane","Once you're in the exit (deceleration) lane","Half a mile before the exit, in any lane","Only at the bottom of the ramp"], a:1, e:"Keep freeway speed until you're in the exit lane, THEN brake. Slowing in the travel lane surprises everyone behind you."},
+{c:"lanes", q:"An HOV (diamond) lane is reserved for:", o:["Hybrid cars only","Vehicles with the posted number of people (usually 2+)","Trucks and buses","Anyone driving the speed limit"], a:1, e:"HOV = high-occupancy vehicle. The sign says how many people you need — usually 2 or more."},
+{c:"lanes", q:"A driver's left arm straight OUT the window signals:", o:["Right turn","Left turn","Slowing or stopping","Passing"], a:1, e:"Straight out = LEFT turn. Think of pointing where you're going."},
+{c:"lanes", q:"A driver's left arm bent UP at the elbow signals:", o:["Left turn","Right turn","Stop","Hello"], a:1, e:"Arm UP = RIGHT turn. Out-Up-Down: Left, Right, Slow."},
+{c:"lanes", q:"A driver's left arm pointing DOWN signals:", o:["Left turn","Right turn","Slowing or stopping","Debris on the road"], a:2, e:"Arm DOWN = slowing or stopping. The full set: OUT=left, UP=right, DOWN=slow."},
+{c:"lanes", q:"When backing up, the safest technique is to:", o:["Use only your mirrors","Turn and look through the rear window over your right shoulder","Open the door and lean out","Rely on the backup camera alone"], a:1, e:"Turn your head and look where the car is actually going. Mirrors and cameras help, but your eyes lead."},
+{c:"lanes", q:"U-turns are:", o:["Always illegal in Washington","Legal when safe, visible, and not prohibited by a sign","Legal only at traffic lights","Legal anywhere if you signal"], a:1, e:"Allowed when it's safe, other drivers can see you in time, and no sign forbids it. Never on a freeway."},
+
+/* ---- SHARING THE ROAD ---- */
+{c:"share", q:"When passing a bicyclist, Washington law requires at least:", o:["1 foot of space","3 feet of space (or change lanes fully)","Honking first","Passing on their right"], a:1, e:"3 feet minimum — or move over a whole lane. A wobble or gust can move a bike 2 feet instantly."},
+{c:"share", q:"Bicyclists on the road:", o:["Must ride on the sidewalk","Have the same rights and duties as drivers","Must always stay behind cars","May ignore stop signs"], a:1, e:"Bikes are vehicles: same rights, same rules. Treat them like a car that's easier to hurt."},
+{c:"share", q:"Before turning right, you should check for bicyclists:", o:["In your left mirror","On your right side and in your right blind spot","Behind you only","There's no need — bikes yield to turning cars"], a:1, e:"The 'right hook' — turning across a bike going straight — is a classic crash. Mirror AND shoulder check right before turning."},
+{c:"share", q:"Motorcycles are entitled to:", o:["Half a lane","A full traffic lane","The shoulder","Only the right edge of the lane"], a:1, e:"Full lane, full rights. Never share a lane with or squeeze past a motorcycle."},
+{c:"share", q:"Why should you look TWICE for motorcycles before turning or changing lanes?", o:["They always speed","They're small and easy to miss, and distance is hard to judge","Their lights are always off","They can stop instantly"], a:1, e:"Most car-vs-motorcycle crashes happen because the driver 'looked but didn't see.' Small profile = look twice."},
+{c:"share", q:"If you can't see a truck driver's face in their side mirror:", o:["They can see you anyway","The truck driver can't see you either","You should honk","You're in the safest spot"], a:1, e:"No mirror view = you're in a No-Zone. Trucks have huge blind spots on all four sides. Get out of them."},
+{c:"share", q:"Cutting in close in front of a large truck is dangerous because trucks:", o:["Have poor steering","Need much more distance to stop","Always speed","Can't use their horns"], a:1, e:"A loaded truck can need the length of a football field or more to stop. Leave big space when you merge back in."},
+{c:"share", q:"A truck ahead signals RIGHT but swings LEFT first. You should:", o:["Sneak past on the right","Stay back — trucks swing wide to make right turns","Honk to alert the driver","Pass quickly on the left"], a:1, e:"Trucks need the wide swing to clear the corner. Squeeze into that right-side gap and you'll be caught in the 'squeeze play.'"},
+{c:"share", q:"Children playing near parked cars ahead. You should:", o:["Maintain speed but watch","Slow down and be ready to stop","Honk continuously","Swerve to the far side"], a:1, e:"Kids dart without looking. Cover your brake and crawl past — you can't out-react a child at speed."},
+{c:"share", q:"An emergency vehicle is stopped on the shoulder ahead, lights flashing. You must:", o:["Stop behind it","Move over a lane if you safely can — or slow down","Speed past quickly","Flash your lights"], a:1, e:"That's the Move Over law: give workers and officers a lane of space, or slow well below the limit if you can't."},
+{c:"share", q:"Pedestrians who are elderly or have disabilities may need:", o:["A honk to hurry them","Extra time to cross — wait patiently","You to wave them back","Assistance from your car"], a:1, e:"Just wait. A honk or creeping forward scares people and helps no one. The light can turn green twice — that's fine."},
+{c:"share", q:"You're driving at night and see a pedestrian in dark clothes mid-block. This reminds you:", o:["Pedestrians are only at crosswalks","To scan the WHOLE road, not just your lane","To use your horn often","To speed past them"], a:1, e:"People cross everywhere, visible or not. At night, scan edge to edge and slow down where people live and walk."},
+{c:"share", q:"When a blind person's cane touches the street, or their guide dog steps down:", o:["You may proceed if far away","Stop — they have absolute right of way","Honk gently","Rev the engine so they hear you"], a:1, e:"Full stop, no honking. Wait until they're completely across your half of the road."},
+{c:"share", q:"Slow-moving farm equipment on a rural road. You should:", o:["Tailgate until they pull over","Be patient and pass only when legal and safe","Honk repeatedly","Pass on the shoulder"], a:1, e:"That orange triangle means under 25 mph. Breathe, wait for a legal passing zone, pass wide."},
+
+/* ---- EMERGENCIES & WEATHER ---- */
+{c:"emerg", q:"Your car starts to skid. You should:", o:["Slam the brakes","Ease off the gas and steer where you want to go","Turn opposite the skid and brake","Pull the parking brake"], a:1, e:"Eyes and wheel toward where you WANT to go, feet easy. Slamming brakes makes skids worse."},
+{c:"emerg", q:"Your tires start hydroplaning (floating on water). You should:", o:["Brake hard immediately","Ease off the gas and keep the wheel steady","Speed up to cut through","Turn sharply toward the shoulder"], a:1, e:"No sudden anything. Ease off, hold steady, and the tires will grip again as you slow."},
+{c:"emerg", q:"A front tire blows out while driving. First you should:", o:["Brake as hard as you can","Grip the wheel firmly and ease off the gas","Shift to park","Swerve to the shoulder fast"], a:1, e:"Hold it straight, coast down, THEN brake gently and pull off. Hard braking with a blown tire = spin."},
+{c:"emerg", q:"Your brakes suddenly fail. Which is the right order?", o:["Jump out of the car","Pump the brakes, downshift, use the parking brake gently","Turn off the engine immediately","Honk and close your eyes"], a:1, e:"Pump (may build pressure), shift down (engine slows you), parking brake GENTLY (hard = skid), aim somewhere safe."},
+{c:"emerg", q:"Your car stalls on railroad tracks and a train is coming. You should:", o:["Try restarting the engine","Push the car off the tracks","Get everyone out and run toward the train, angled away from the tracks","Wave at the train to stop"], a:2, e:"Out immediately! Run TOWARD the train at an angle away from the tracks — so the crash debris flies past you, not at you."},
+{c:"emerg", q:"In fog, you should use your:", o:["High beams","Low beams","Parking lights only","Hazard flashers while driving"], a:1, e:"High beams bounce off fog and blind YOU. Low beams, slow speed, and use the right edge line as a guide."},
+{c:"emerg", q:"Dim your high beams within ___ of an oncoming vehicle.", o:["100 feet","300 feet","500 feet","1000 feet"], a:2, e:"500 feet for oncoming cars, 300 feet when following someone. '500 coming, 300 chasing.'"},
+{c:"emerg", q:"At night, 'overdriving your headlights' means:", o:["Using high beams in town","Driving so fast you couldn't stop within the distance you can see","Leaving lights on all day","Following another car's lights"], a:1, e:"If your lights show 300 feet but you need 400 to stop, you're gambling. Slow down at night."},
+{c:"emerg", q:"An oncoming car's high beams are blinding you. Look:", o:["Directly at their headlights","Toward the right edge of your lane","At your dashboard","Into your mirror"], a:1, e:"The white line or right edge keeps you straight without frying your night vision. Don't stare into the lights."},
+{c:"emerg", q:"A car is coming straight at you in YOUR lane. Best response:", o:["Stay put — it's your lane","Slow down, steer right, honk","Swerve left around them","Speed up past them"], a:1, e:"Brake, move RIGHT (never left — they may correct back), and honk/flash to wake them up."},
+{c:"emerg", q:"You keep yawning and your eyes feel heavy. The only real fix is:", o:["Coffee and loud music","Opening the windows","Stopping to sleep or changing drivers","Turning up the AC"], a:2, e:"Drowsy driving is like drunk driving. Tricks buy minutes, not safety. Pull over and rest."},
+{c:"emerg", q:"Your car breaks down on the freeway. You should:", o:["Stop in your lane with hazards on","Get fully onto the shoulder, hazards on, stay away from traffic","Stand behind the car to warn others","Walk down the freeway for help"], a:1, e:"All the way off, flashers on, and stand well away from the traffic side (behind a barrier if there is one)."},
+
+/* ---- SAFETY & THE LAW ---- */
+{c:"safe", q:"Seat belts in Washington are:", o:["Optional for back-seat adults","Required for everyone in the vehicle","Required only for the driver","Required only on freeways"], a:1, e:"Everyone buckles, every seat, every trip. It's your best protection in any crash."},
+{c:"safe", q:"The driver is legally responsible for seat belts on passengers:", o:["Under 16","Under 18","Under 21","Of all ages"], a:0, e:"Under 16, the ticket goes to YOU, the driver. (Everyone 16+ can get their own ticket.)"},
+{c:"safe", q:"Children under ___ should ride in the BACK seat when practical.", o:["8","10","13","16"], a:2, e:"Under 13 in the back — it's the safest place, away from front airbags."},
+{c:"safe", q:"Holding your phone at a red light is:", o:["Legal — you're stopped","Illegal — the E-DUI law applies even stopped in traffic","Legal for maps only","Legal under 30 seconds"], a:1, e:"Stopped at a light still counts as driving under WA's E-DUI law. Phone stays down until you park."},
+{c:"safe", q:"The fine for a first E-DUI (phone) ticket is about:", o:["$25","$50","$136","$500"], a:2, e:"$136 first offense, $234 for a second within 5 years — and it can reach your insurance rates too."},
+{c:"safe", q:"With an intermediate (teen) license, phone use while driving is:", o:["OK if hands-free","OK for navigation","Not allowed at all, except calling 911","OK at stop lights"], a:2, e:"Teen drivers: zero phone use, even hands-free. The only exception is a real emergency call."},
+{c:"safe", q:"During the FIRST 6 months of an intermediate license, you may carry:", o:["Any passengers you like","No passengers under 20, except immediate family","Up to 3 friends","Only one friend at night"], a:1, e:"First 6 months: no under-20 passengers except family. After that, up to 3. Friends are a proven crash multiplier for new drivers."},
+{c:"safe", q:"With an intermediate license, during your first 12 months you may NOT drive between:", o:["10 p.m. and 6 a.m.","Midnight and 4 a.m.","1 a.m. and 5 a.m. (unless with a licensed driver 25+)","9 p.m. and 5 a.m."], a:2, e:"1 a.m. to 5 a.m. is off-limits your first year, unless a licensed 25+ adult rides along."},
+{c:"safe", q:"Headlights are required from:", o:["Sunset to sunrise exactly","A half hour after sunset to a half hour before sunrise","9 p.m. to 6 a.m.","Only when other cars are around"], a:1, e:"Half hour after sunset to half hour before sunrise — plus any time you can't see 1,000 feet ahead."},
+{c:"safe", q:"You must also turn on headlights whenever you can't clearly see ___ ahead.", o:["250 feet","500 feet","1,000 feet","2,000 feet"], a:2, e:"1,000 feet is the legal visibility trigger — heavy rain, fog, snow, smoke. Lights help others see YOU."},
+{c:"safe", q:"Washington requires drivers to carry:", o:["Only a driver's license","Liability insurance (and proof of it)","A first aid kit","Chains year-round"], a:1, e:"Liability insurance is mandatory — and you must show proof at stops and collisions. Driving without it is expensive."},
+{c:"safe", q:"You hit a parked car and can't find the owner. You must:", o:["Wait 5 minutes, then go","Leave a note with your name and address, and report the collision","Do nothing if damage is small","Move their car off the road"], a:1, e:"Note with your info + report it. Driving off is hit-and-run — a crime — even for a small dent."},
+{c:"safe", q:"After a collision with injuries, you must:", o:["Leave to get help","Stop, help the injured, call 911, exchange information","Only call your insurance","Move on if it wasn't your fault"], a:1, e:"Stop and help — it's the law. Render aid, call 911, swap info, report."},
+{c:"safe", q:"Another driver is furious and tailgating you aggressively. You should:", o:["Brake-check them","Avoid eye contact, don't engage, and let them pass","Race ahead","Stop your car to talk it out"], a:1, e:"Never feed road rage. Let them go, don't look, don't gesture. If followed, drive to a police station — never home."},
+{c:"safe", q:"Before driving in an unfamiliar car, you should adjust:", o:["Nothing — just drive carefully","Seat, mirrors, and steering wheel BEFORE moving","The radio","Only the left mirror"], a:1, e:"Set yourself up before you roll: seat, all mirrors, wheel, and know where lights and wipers are."}
+];
+
+/* ================= SIGNS DATA (gallery + flashcards) ================= */
+var SIGNS = [
+{n:"Stop", m:"Come to a COMPLETE stop at the line or crosswalk. Go only when clear. The octagon shape is used for nothing else.", h:"8 sides = 8 letters in 'ALL STOPS'... okay, just remember: octagon = stop, always.", d:"octagon"},
+{n:"Yield", m:"Slow down and let cross traffic and pedestrians go first. Stop only if needed.", h:"Triangle points DOWN like it's bowing to let others through.", d:"yield"},
+{n:"Do not enter", m:"Traffic comes TOWARD you here (like a freeway off-ramp). Never drive past this sign.", h:"The white bar is a closed door. Door's shut — don't go in.", d:"dne"},
+{n:"Wrong way", m:"You are driving into oncoming traffic. Pull over and turn around safely, right away.", h:"Usually paired with Do Not Enter — the louder second warning.", d:"wrongway"},
+{n:"Speed limit", m:"The maximum legal speed in good conditions. White rectangle = it's the law, not a suggestion.", h:"White + rectangle = Rules.", d:"speed"},
+{n:"One way", m:"Traffic on this street flows only in the arrow's direction.", h:"Follow the arrow — it's the only way.", d:"oneway"},
+{n:"No U-turn", m:"You may not make a U-turn here.", h:"Red circle + slash always = NO to whatever is pictured.", d:"nouturn"},
+{n:"No left turn", m:"You may not turn left here.", h:"Slash through the left arrow: left is off the menu.", d:"noleft"},
+{n:"Railroad crossing", m:"Round yellow sign = train tracks ahead. Slow down, look both ways, be ready to stop.", h:"Round = Railroad. The only round warning sign.", d:"rr"},
+{n:"School zone", m:"Pentagon shape = school area or crossing. Slow to 20 mph when children are present.", h:"Pentagon looks like a little schoolhouse.", d:"school"},
+{n:"Pedestrian crossing", m:"People cross here. Slow down, scan the edges, be ready to stop.", h:"Diamond + walking figure: humans ahead.", d:"ped"},
+{n:"Merge", m:"Another lane joins yours ahead. Adjust speed and make room — cooperate, don't compete.", h:"Two lines become one — like zipper teeth.", d:"merge"},
+{n:"Lane ends", m:"Your lane (or the one beside you) is ending. Merge early and smoothly.", h:"Don't race to the end — 'zipper in' early and easy.", d:"laneends"},
+{n:"Slippery when wet", m:"This stretch gets extra slick in rain. Slow down, add following distance, no sudden moves.", h:"The wiggly skid marks tell the story.", d:"slippery"},
+{n:"Winding road", m:"Several curves ahead. Slow down BEFORE the first one.", h:"The arrow wiggles — so will the road.", d:"winding"},
+{n:"Signal ahead", m:"A traffic light is coming up (often hidden around a bend). Be ready to stop.", h:"If you see this and traffic is stopped — brake NOW.", d:"signal"},
+{n:"Stop ahead", m:"A stop sign is coming but may be hard to see. Start slowing down.", h:"A warning FOR a sign — the stop sign's messenger.", d:"stopahead"},
+{n:"No passing zone", m:"Sideways triangle (pennant) on the LEFT side of the road: passing is not allowed here.", h:"The only sign posted on the left. Pennant = no passing.", d:"pennant"},
+{n:"Road work", m:"Orange = construction. Slow down, watch for workers and equipment. Fines usually double.", h:"Orange cones, orange vests, orange signs — orange means humans working.", d:"work"},
+{n:"Slow-moving vehicle", m:"Orange triangle on a vehicle's back = it travels 25 mph or less (tractors, etc.). Be patient.", h:"A triangle 'turtle shell' for slow movers.", d:"smv"},
+{n:"Two-way traffic", m:"You're leaving a one-way road — oncoming traffic ahead. Keep right.", h:"Arrows point both ways: share the road again.", d:"twoway"},
+{n:"Divided highway", m:"The road splits around a median ahead. Keep to the right side.", h:"The arrows split around the island in the middle.", d:"divided"}
+];
+
+function signSVG(d){
+  var s='<svg width="86" height="86" viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg">';
+  var Y='#f7b500', YB='#8a6202', R='#c0392b', RB='#7d1f16';
+  function dia(inner){ return '<rect x="15" y="15" width="56" height="56" rx="4" fill="'+Y+'" stroke="'+YB+'" stroke-width="2.5" transform="rotate(45 43 43)"/>'+inner; }
+  switch(d){
+    case "octagon": s+='<polygon points="27,7 59,7 79,27 79,59 59,79 27,79 7,59 7,27" fill="'+R+'" stroke="'+RB+'" stroke-width="2.5"/><text x="43" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">STOP</text>'; break;
+    case "yield": s+='<polygon points="43,76 8,12 78,12" fill="#fff" stroke="'+R+'" stroke-width="7"/><text x="43" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="'+R+'" font-family="sans-serif">YIELD</text>'; break;
+    case "dne": s+='<circle cx="43" cy="43" r="34" fill="'+R+'" stroke="'+RB+'" stroke-width="2"/><rect x="15" y="37" width="56" height="12" rx="2" fill="#fff"/><text x="43" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">DO NOT</text><text x="43" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">ENTER</text>'; break;
+    case "wrongway": s+='<rect x="4" y="24" width="78" height="38" rx="4" fill="'+R+'" stroke="'+RB+'" stroke-width="2"/><text x="43" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">WRONG</text><text x="43" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">WAY</text>'; break;
+    case "speed": s+='<rect x="18" y="6" width="50" height="74" rx="4" fill="#fff" stroke="#333" stroke-width="2.5"/><text x="43" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="sans-serif">SPEED</text><text x="43" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#222" font-family="sans-serif">LIMIT</text><text x="43" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#222" font-family="sans-serif">60</text>'; break;
+    case "oneway": s+='<rect x="4" y="28" width="78" height="30" rx="3" fill="#111" stroke="#444"/><polygon points="60,33 74,43 60,53 60,47 22,47 22,39 60,39" fill="#fff"/><text x="40" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="#111" font-family="sans-serif"></text><text x="38" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#555" font-family="sans-serif">ONE WAY</text>'; break;
+    case "nouturn": s+='<rect x="10" y="10" width="66" height="66" rx="6" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 30 60 L 30 40 A 13 13 0 0 1 56 40 L 56 50" fill="none" stroke="#222" stroke-width="6"/><polygon points="56,60 49,49 63,49" fill="#222"/><circle cx="43" cy="43" r="30" fill="none" stroke="'+R+'" stroke-width="5"/><line x1="22" y1="22" x2="64" y2="64" stroke="'+R+'" stroke-width="5"/>'; break;
+    case "noleft": s+='<rect x="10" y="10" width="66" height="66" rx="6" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 58 56 L 58 44 A 10 10 0 0 0 48 34 L 38 34" fill="none" stroke="#222" stroke-width="6"/><polygon points="26,34 40,26 40,42" fill="#222"/><circle cx="43" cy="43" r="30" fill="none" stroke="'+R+'" stroke-width="5"/><line x1="22" y1="22" x2="64" y2="64" stroke="'+R+'" stroke-width="5"/>'; break;
+    case "rr": s+='<circle cx="43" cy="43" r="36" fill="'+Y+'" stroke="'+YB+'" stroke-width="2.5"/><line x1="20" y1="20" x2="66" y2="66" stroke="#222" stroke-width="4"/><line x1="66" y1="20" x2="20" y2="66" stroke="#222" stroke-width="4"/><text x="24" y="49" text-anchor="middle" font-size="15" font-weight="800" fill="#222" font-family="sans-serif">R</text><text x="62" y="49" text-anchor="middle" font-size="15" font-weight="800" fill="#222" font-family="sans-serif">R</text>'; break;
+    case "school": s+='<polygon points="43,4 80,30 71,80 15,80 6,30" fill="'+Y+'" stroke="'+YB+'" stroke-width="2.5"/><circle cx="34" cy="36" r="5" fill="#222"/><line x1="34" y1="41" x2="34" y2="56" stroke="#222" stroke-width="4"/><line x1="34" y1="56" x2="28" y2="68" stroke="#222" stroke-width="4"/><line x1="34" y1="56" x2="40" y2="68" stroke="#222" stroke-width="4"/><circle cx="52" cy="33" r="5" fill="#222"/><line x1="52" y1="38" x2="52" y2="53" stroke="#222" stroke-width="4"/><line x1="52" y1="53" x2="46" y2="66" stroke="#222" stroke-width="4"/><line x1="52" y1="53" x2="58" y2="66" stroke="#222" stroke-width="4"/>'; break;
+    case "ped": s+=dia('<circle cx="43" cy="27" r="5" fill="#222"/><line x1="43" y1="32" x2="43" y2="48" stroke="#222" stroke-width="4"/><line x1="43" y1="37" x2="34" y2="44" stroke="#222" stroke-width="3.5"/><line x1="43" y1="37" x2="52" y2="42" stroke="#222" stroke-width="3.5"/><line x1="43" y1="48" x2="35" y2="61" stroke="#222" stroke-width="4"/><line x1="43" y1="48" x2="50" y2="61" stroke="#222" stroke-width="4"/>'); break;
+    case "merge": s+=dia('<path d="M 43 63 L 43 24" stroke="#222" stroke-width="5" fill="none"/><path d="M 30 60 Q 30 44 41 38" stroke="#222" stroke-width="4.5" fill="none"/><polygon points="43,18 37,30 49,30" fill="#222"/>'); break;
+    case "laneends": s+=dia('<text x="43" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#222" font-family="sans-serif">LANE</text><text x="43" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#222" font-family="sans-serif">ENDS</text>'); break;
+    case "slippery": s+=dia('<rect x="33" y="24" width="20" height="12" rx="3" fill="#222"/><circle cx="37" cy="38" r="3" fill="#222"/><circle cx="49" cy="38" r="3" fill="#222"/><path d="M 30 46 q 5 4 0 9 q -5 5 2 9" stroke="#222" stroke-width="3" fill="none"/><path d="M 50 46 q 5 4 0 9 q -5 5 2 9" stroke="#222" stroke-width="3" fill="none"/>'); break;
+    case "winding": s+=dia('<path d="M 43 64 q -10 -7 0 -14 q 10 -7 0 -14 q -6 -4 -2 -8" stroke="#222" stroke-width="4.5" fill="none"/><polygon points="45,20 36,26 46,32" fill="#222"/>'); break;
+    case "signal": s+=dia('<rect x="35" y="22" width="16" height="40" rx="4" fill="#222"/><circle cx="43" cy="30" r="4.5" fill="#e24b4a"/><circle cx="43" cy="42" r="4.5" fill="'+Y+'"/><circle cx="43" cy="54" r="4.5" fill="#27ae60"/>'); break;
+    case "stopahead": s+=dia('<polygon points="36,26 50,26 58,34 58,48 50,56 36,56 28,48 28,34" fill="'+R+'"/><text x="43" y="45" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">STOP</text>'); break;
+    case "pennant": s+='<polygon points="6,43 80,16 80,70" fill="'+Y+'" stroke="'+YB+'" stroke-width="2.5"/><text x="56" y="40" text-anchor="middle" font-size="8" font-weight="800" fill="#222" font-family="sans-serif">NO</text><text x="56" y="51" text-anchor="middle" font-size="8" font-weight="800" fill="#222" font-family="sans-serif">PASSING</text>'; break;
+    case "work": s+='<rect x="15" y="15" width="56" height="56" rx="4" fill="#e8760e" stroke="#9c4b00" stroke-width="2.5" transform="rotate(45 43 43)"/><circle cx="43" cy="30" r="5" fill="#222"/><line x1="43" y1="35" x2="43" y2="50" stroke="#222" stroke-width="4"/><line x1="43" y1="40" x2="32" y2="48" stroke="#222" stroke-width="3.5"/><line x1="43" y1="40" x2="54" y2="34" stroke="#222" stroke-width="3.5"/><line x1="43" y1="50" x2="36" y2="62" stroke="#222" stroke-width="4"/><line x1="43" y1="50" x2="50" y2="62" stroke="#222" stroke-width="4"/><line x1="52" y1="28" x2="60" y2="40" stroke="#222" stroke-width="3"/>'; break;
+    case "smv": s+='<polygon points="43,10 76,72 10,72" fill="#e8760e" stroke="'+R+'" stroke-width="5"/>'; break;
+    case "twoway": s+=dia('<line x1="36" y1="28" x2="36" y2="56" stroke="#222" stroke-width="5"/><polygon points="36,20 29,32 43,32" fill="#222"/><line x1="52" y1="30" x2="52" y2="58" stroke="#222" stroke-width="5"/><polygon points="52,66 45,54 59,54" fill="#222"/>'); break;
+    case "divided": s+=dia('<ellipse cx="43" cy="52" rx="7" ry="12" fill="#222"/><path d="M 32 60 L 32 44 Q 32 34 40 30" stroke="#222" stroke-width="4" fill="none"/><polygon points="42,24 34,28 42,36" fill="#222"/><path d="M 54 60 L 54 44 Q 54 34 46 30" stroke="#222" stroke-width="4" fill="none"/><polygon points="44,24 52,28 44,36" fill="#222"/>'); break;
+  }
+  return s+'</svg>';
+}
+
+/* ================= STATE / STORAGE ================= */
+var S = { points:0, streak:0, lastDay:"", badges:{}, q:{}, best:null, tests:0, passes:0, ansTotal:0, ansRight:0 };
+function load(){ try { var raw = localStorage.getItem("waDriveV2"); if (raw) { var p = JSON.parse(raw); for (var k in S) if (p[k] !== undefined) S[k] = p[k]; } } catch(e){} }
+function save(){ try { localStorage.setItem("waDriveV2", JSON.stringify(S)); } catch(e){} }
+function today(){ return new Date().toISOString().slice(0,10); }
+function bumpStreak(){
+  var t = today();
+  if (S.lastDay === t) return;
+  var y = new Date(); y.setDate(y.getDate()-1);
+  S.streak = (S.lastDay === y.toISOString().slice(0,10)) ? S.streak+1 : 1;
+  S.lastDay = t; save();
+}
+
+var BADGES = [
+  {id:"first10",  i:"&#127793;", n:"First steps",   d:"Answer 10 questions",        f:function(){return S.ansTotal>=10;}},
+  {id:"quiz1",    i:"&#9889;",   n:"Quiz rookie",   d:"Finish a quick quiz",        f:function(){return S.badges.quiz1;}},
+  {id:"perfect10",i:"&#128171;", n:"Perfect 10",    d:"Get 10/10 on a quiz",        f:function(){return S.badges.perfect10;}},
+  {id:"fifty",    i:"&#128170;", n:"Fifty club",    d:"Answer 50 questions",        f:function(){return S.ansTotal>=50;}},
+  {id:"century",  i:"&#127942;", n:"Century club",  d:"Answer 100 questions",       f:function(){return S.ansTotal>=100;}},
+  {id:"fixer",    i:"&#128295;", n:"The fixer",     d:"Clear your missed list",     f:function(){return S.badges.fixer;}},
+  {id:"streak3",  i:"&#128293;", n:"On fire",       d:"3-day study streak",         f:function(){return S.streak>=3;}},
+  {id:"signstar", i:"&#128678;", n:"Sign star",     d:"80%+ on Signs topic",        f:function(){var m=catMastery("signs");return m.n>=10&&m.pct>=80;}},
+  {id:"testdone", i:"&#127937;", n:"Simulator",     d:"Finish a full 40-q test",    f:function(){return S.tests>=1;}},
+  {id:"passed",   i:"&#127881;", n:"PASSED!",       d:"Score 32+ on the simulator", f:function(){return S.passes>=1;}},
+  {id:"ace",      i:"&#129351;", n:"Ace",           d:"Score 38+ on the simulator", f:function(){return S.badges.ace;}},
+  {id:"double",   i:"&#128081;", n:"Ready for real",d:"Pass the simulator twice",   f:function(){return S.passes>=2;}}
+];
+function checkBadges(){
+  BADGES.forEach(function(b){
+    if (!S.badges[b.id] && b.f()) { S.badges[b.id]=true; save(); toast("&#127941; Badge earned: "+b.n+"!"); }
+  });
+  renderBadges();
+}
+function renderBadges(){
+  document.getElementById("badgeArea").innerHTML = BADGES.map(function(b){
+    return '<div class="badge'+(S.badges[b.id]?' earned':'')+'"><div class="bi">'+b.i+'</div><div class="bn">'+b.n+'</div><div class="bd">'+b.d+'</div></div>';
+  }).join("");
+}
+
+function catMastery(c){
+  var r=0,n=0;
+  Q.forEach(function(q,i){ if(q.c===c && S.q[i]){ r+=S.q[i].r; n+=S.q[i].r+S.q[i].w; } });
+  return { n:n, pct: n? Math.round(r/n*100) : 0 };
+}
+function renderHome(){
+  document.getElementById("hPoints").textContent = S.points;
+  document.getElementById("hStreak").textContent = S.streak;
+  document.getElementById("hAnswered").textContent = S.ansTotal;
+  document.getElementById("hBest").textContent = S.best===null ? "–" : S.best+"/40";
+  var html="";
+  for (var c in CATS){
+    var m = catMastery(c);
+    var col = m.pct>=80 ? "#34a853" : m.pct>=50 ? "#f0a020" : "#d97b6c";
+    html += '<div class="mrow"><div class="mname">'+CATS[c]+'</div><div class="mbar"><div class="mfill" style="width:'+(m.n?m.pct:0)+'%;background:'+col+'"></div></div><div class="mpct">'+(m.n? m.pct+"%" : "–")+'</div></div>';
+  }
+  document.getElementById("masteryArea").innerHTML = html;
+  renderBadges();
+  var mc = missedList().length;
+  document.getElementById("missCount").textContent = mc;
+  document.getElementById("tHistory").innerHTML = S.tests===0 ? "No tests taken yet. You've got this!" :
+    "Tests taken: <strong>"+S.tests+"</strong> &middot; Passed: <strong>"+S.passes+"</strong> &middot; Best score: <strong>"+S.best+"/40</strong>"+(S.passes>=2?"<br><br>&#127881; You've passed twice — you are READY for the real test!":"");
+}
+function missedList(){
+  var out=[];
+  Q.forEach(function(q,i){ if(S.q[i] && S.q[i].m) out.push(i); });
+  return out;
+}
+
+/* ================= UTIL ================= */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function toast(msg){
+  var t=document.getElementById("toast"); t.innerHTML=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+var speechOK = "speechSynthesis" in window;
+var currentSpeakText = "";
+function speak(text){ if(!speechOK) { toast("Read-aloud isn't available on this device"); return; } try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.rate=0.92; speechSynthesis.speak(u);}catch(e){} }
+function speakCurrent(){ speak(currentSpeakText); }
+function stopSpeak(){ if(speechOK) try{ speechSynthesis.cancel(); }catch(e){} }
+function confetti(){
+  var colors=["#f0c040","#34a853","#2a5cd4","#d85a30","#a06be0","#e2498a"];
+  for(var i=0;i<90;i++){
+    var d=document.createElement("div"); d.className="confetti";
+    d.style.left=Math.random()*100+"vw";
+    d.style.width=d.style.height=(6+Math.random()*8)+"px";
+    d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(2+Math.random()*2.5)+"s";
+    d.style.animationDelay=(Math.random()*0.8)+"s";
+    document.body.appendChild(d);
+    (function(el){ setTimeout(function(){ el.remove(); }, 6000); })(d);
+  }
+}
+function nav(id, btn){
+  stopSpeak();
+  document.querySelectorAll(".section").forEach(function(s){ s.classList.remove("active"); });
+  document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.remove("active"); });
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  if(id==="home") renderHome();
+  if(id==="practice") renderHome();
+  window.scrollTo(0,0);
+}
+function optionsFor(qi){
+  var q=Q[qi];
+  var arr=q.o.map(function(text,i){ return {t:text, ok:i===q.a}; });
+  return shuffle(arr);
+}
+function recordAnswer(qi, ok){
+  if(!S.q[qi]) S.q[qi]={r:0,w:0,m:false};
+  bumpStreak();
+  S.ansTotal++;
+  if(ok){ S.q[qi].r++; S.ansRight++; S.q[qi].m=false; S.points+=10; }
+  else { S.q[qi].w++; S.q[qi].m=true; }
+  save();
+}
+
+/* ================= PRACTICE MODE ================= */
+var P = { list:[], i:0, right:0, mode:"quick", locked:false };
+function buildTopicPick(){
+  var html="";
+  for(var c in CATS){
+    var count = Q.filter(function(q){return q.c===c;}).length;
+    html += '<button onclick="startPractice(\''+c+'\')">'+CATS[c]+'<small>'+count+' questions</small></button>';
+  }
+  document.getElementById("topicPick").innerHTML=html;
+}
+function weightedQuick(){
+  var unseen=[], missed=[], seen=[];
+  Q.forEach(function(q,i){
+    if(!S.q[i]) unseen.push(i);
+    else if(S.q[i].m) missed.push(i);
+    else seen.push(i);
+  });
+  var pool = shuffle(missed).slice(0,3).concat(shuffle(unseen)).concat(shuffle(seen));
+  return pool.slice(0,10);
+}
+function startPractice(mode){
+  P.mode=mode; P.i=0; P.right=0;
+  if(mode==="quick") P.list=weightedQuick();
+  else if(mode==="missed"){
+    P.list=shuffle(missedList());
+    if(!P.list.length){ toast("&#127881; Nothing to fix — no missed questions!"); return; }
+  } else {
+    P.list=shuffle(Q.map(function(q,i){return i;}).filter(function(i){return Q[i].c===mode;})).slice(0,10);
+  }
+  document.getElementById("pMenu").style.display="none";
+  document.getElementById("pDone").style.display="none";
+  document.getElementById("pQuiz").style.display="block";
+  showP();
+}
+function showP(){
+  P.locked=false;
+  var qi=P.list[P.i], q=Q[qi];
+  document.getElementById("pFill").style.width=Math.round(P.i/P.list.length*100)+"%";
+  document.getElementById("pCount").textContent="Question "+(P.i+1)+" of "+P.list.length+"  ·  "+CATS[q.c];
+  document.getElementById("pQ").textContent=q.q;
+  var opts=optionsFor(qi);
+  currentSpeakText = q.q+". ... Option A: "+opts[0].t+". Option B: "+opts[1].t+". Option C: "+opts[2].t+(opts[3]?". Option D: "+opts[3].t:"");
+  var box=document.getElementById("pOpts"); box.innerHTML="";
+  opts.forEach(function(o){
+    var b=document.createElement("button"); b.className="opt"; b.textContent=o.t;
+    b.onclick=function(){ answerP(b,o.ok,qi); };
+    box.appendChild(b);
+  });
+  var fb=document.getElementById("pFb"); fb.className="fb"; fb.innerHTML="";
+  document.getElementById("pNext").classList.remove("show");
+  window.scrollTo(0,0);
+}
+function answerP(btn, ok, qi){
+  if(P.locked) return; P.locked=true;
+  stopSpeak();
+  recordAnswer(qi, ok);
+  var q=Q[qi];
+  var fb=document.getElementById("pFb");
+  document.querySelectorAll("#pOpts .opt").forEach(function(b){
+    if(b.textContent===q.o[q.a]) b.classList.add("correct");
+  });
+  if(ok){
+    P.right++;
+    btn.classList.add("correct");
+    fb.innerHTML="&#9989; <strong>Yes!</strong> "+q.e;
+    fb.className="fb good show";
+  } else {
+    btn.classList.add("wrong");
+    fb.innerHTML="&#10060; <strong>Not this one.</strong> The answer is: “"+q.o[q.a]+"”<br><br>"+q.e;
+    fb.className="fb bad show";
+  }
+  document.getElementById("pNext").classList.add("show");
+  checkBadges();
+}
+function pNextQ(){
+  P.i++;
+  if(P.i>=P.list.length) finishP(); else showP();
+}
+function finishP(){
+  document.getElementById("pQuiz").style.display="none";
+  var pct=Math.round(P.right/P.list.length*100);
+  if(P.mode==="quick") { S.badges.quiz1=true; if(P.right===10 && P.list.length===10) S.badges.perfect10=true; }
+  if(P.mode==="missed" && missedList().length===0) S.badges.fixer=true;
+  save(); checkBadges();
+  var msg, emo;
+  if(pct===100){ emo="&#127942;"; msg="PERFECT! Every single one!"; }
+  else if(pct>=80){ emo="&#127775;"; msg="Strong work — that's passing level!"; }
+  else if(pct>=60){ emo="&#128170;"; msg="Good effort — the misses are saved in Fix My Misses."; }
+  else { emo="&#127793;"; msg="Every wrong answer you review now is one you'll get RIGHT on the real test."; }
+  document.getElementById("pDone").innerHTML =
+    '<div class="results"><div style="font-size:44px">'+emo+'</div>'+
+    '<div class="bigscore">'+P.right+'/'+P.list.length+'</div>'+
+    '<div class="rmsg">'+msg+'</div>'+
+    '<div class="rsub">+'+(P.right*10)+' points earned</div>'+
+    '<div class="rowbtns"><button class="rb-line" onclick="exitPractice()">Menu</button>'+
+    '<button class="rb-solid" onclick="startPractice(\''+P.mode+'\')">Go again &#8635;</button></div></div>';
+  document.getElementById("pDone").style.display="block";
+  renderHome();
+}
+function exitPractice(){
+  stopSpeak();
+  document.getElementById("pQuiz").style.display="none";
+  document.getElementById("pDone").style.display="none";
+  document.getElementById("pMenu").style.display="block";
+  renderHome();
+}
+
+/* ================= TEST SIMULATOR ================= */
+var T = { list:[], i:0, answers:[], locked:false };
+function startTest(){
+  var byCat={};
+  Q.forEach(function(q,i){ (byCat[q.c]=byCat[q.c]||[]).push(i); });
+  var picks=[];
+  for(var c in byCat){ picks=picks.concat(shuffle(byCat[c]).slice(0,4)); }
+  var rest=shuffle(Q.map(function(q,i){return i;}).filter(function(i){return picks.indexOf(i)<0;}));
+  T.list=shuffle(picks.concat(rest.slice(0,40-picks.length))).slice(0,40);
+  T.i=0; T.answers=[];
+  document.getElementById("tMenu").style.display="none";
+  document.getElementById("tDone").style.display="none";
+  document.getElementById("tQuiz").style.display="block";
+  showT();
+}
+function showT(){
+  T.locked=false;
+  var qi=T.list[T.i], q=Q[qi];
+  document.getElementById("tFill").style.width=Math.round(T.i/40*100)+"%";
+  document.getElementById("tCount").textContent="Question "+(T.i+1)+" of 40";
+  document.getElementById("tQ").textContent=q.q;
+  var opts=optionsFor(qi);
+  currentSpeakText = q.q+". ... Option A: "+opts[0].t+". Option B: "+opts[1].t+". Option C: "+opts[2].t+(opts[3]?". Option D: "+opts[3].t:"");
+  var box=document.getElementById("tOpts"); box.innerHTML="";
+  opts.forEach(function(o){
+    var b=document.createElement("button"); b.className="opt"; b.textContent=o.t;
+    b.onclick=function(){ answerT(b,o.ok,qi); };
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function answerT(btn, ok, qi){
+  if(T.locked) return; T.locked=true;
+  stopSpeak();
+  btn.classList.add("picked");
+  recordAnswer(qi, ok);
+  T.answers.push({qi:qi, ok:ok});
+  setTimeout(function(){
+    T.i++;
+    if(T.i>=40) finishT(); else showT();
+  }, 260);
+}
+function finishT(){
+  document.getElementById("tQuiz").style.display="none";
+  var right=T.answers.filter(function(a){return a.ok;}).length;
+  var passed=right>=32;
+  S.tests++; if(passed) S.passes++;
+  if(S.best===null || right>S.best) S.best=right;
+  if(right>=38) S.badges.ace=true;
+  S.points += right*10 + (passed?100:0);
+  save(); checkBadges();
+  var missed=T.answers.filter(function(a){return !a.ok;});
+  var html='<div class="results">'+
+    '<div class="bigscore" style="color:'+(passed?"#1e7e34":"#8a6202")+'">'+right+'/40</div>'+
+    '<div class="passband '+(passed?"pb-pass":"pb-fail")+'">'+(passed?"&#127881; PASS":"NOT YET — KEEP GOING")+'</div>'+
+    '<div class="rmsg">'+(passed ?
+      (right>=38 ? "Incredible — that's an ace run!" : "You just passed the Washington knowledge test!") :
+      "You needed 32. You got "+right+" — that's "+(32-right)+" away.")+'</div>'+
+    '<div class="rsub">'+(passed ?
+      (S.passes>=2 ? "That's TWO passes. Book the real test — you are ready. &#128663;" : "Pass one more time and you're officially ready for the real thing.") :
+      "Look at every missed question below — read the explanation out loud. Then hit Fix My Misses in Practice. You're closer than you think.")+'</div>'+
+    '<div class="rowbtns"><button class="rb-line" onclick="exitTest()">Menu</button>'+
+    '<button class="rb-solid" onclick="startTest()">Take it again &#8635;</button></div></div>';
+  if(missed.length){
+    html+='<div class="stitle">Review your '+missed.length+' missed question'+(missed.length>1?"s":"")+'</div>';
+    missed.forEach(function(a){
+      var q=Q[a.qi];
+      html+='<div class="reviewitem"><div class="rq">'+q.q+'</div><div class="ra">&#9989; '+q.o[q.a]+'</div><div class="re">'+q.e+'</div></div>';
+    });
+  }
+  document.getElementById("tDone").innerHTML=html;
+  document.getElementById("tDone").style.display="block";
+  if(passed) confetti();
+  renderHome();
+}
+function exitTest(){
+  stopSpeak();
+  document.getElementById("tQuiz").style.display="none";
+  document.getElementById("tDone").style.display="none";
+  document.getElementById("tMenu").style.display="block";
+  renderHome();
+}
+
+/* ================= SIGNS GALLERY + FLASHCARDS ================= */
+function buildGallery(){
+  document.getElementById("signGrid").innerHTML = SIGNS.map(function(s,i){
+    return '<div class="sign-card" id="sc'+i+'" onclick="toggleSign('+i+')">'+signSVG(s.d)+
+      '<div class="sign-name">'+s.n+'</div>'+
+      '<div class="sign-detail"><strong>'+s.m+'</strong><br><br>&#129504; '+s.h+'</div></div>';
+  }).join("");
+}
+function toggleSign(i){ document.getElementById("sc"+i).classList.toggle("open"); }
+
+var F = { deck:[], i:0, flipped:false, again:[] };
+function startFlash(){
+  F.deck=shuffle(SIGNS.map(function(s,i){return i;})); F.i=0; F.again=[]; F.flipped=false;
+  document.getElementById("galleryArea").style.display="none";
+  document.getElementById("flashArea").style.display="block";
+  showFlash();
+}
+function showFlash(){
+  F.flipped=false;
+  var s=SIGNS[F.deck[F.i]];
+  document.getElementById("fcount").textContent="Card "+(F.i+1)+" of "+F.deck.length+(F.again.length?"  ·  "+F.again.length+" coming back around":"");
+  document.getElementById("fcard").innerHTML=signSVG(s.d)+'<div class="fhint">&#128070; Tap to reveal the answer</div>';
+  document.getElementById("fbtns").style.display="none";
+}
+function flipCard(){
+  if(F.flipped) return; F.flipped=true;
+  var s=SIGNS[F.deck[F.i]];
+  document.getElementById("fcard").innerHTML='<div class="fname2">'+s.n+'</div><div class="fmean">'+s.m+'</div><div class="fhint" style="color:#8a6dc9">&#129504; '+s.h+'</div>';
+  document.getElementById("fbtns").style.display="flex";
+}
+function flashAnswer(got){
+  if(!got) F.again.push(F.deck[F.i]);
+  F.i++;
+  if(F.i>=F.deck.length){
+    if(F.again.length){ F.deck=shuffle(F.again); F.again=[]; F.i=0; toast("&#128260; Round 2 — just the tricky ones!"); showFlash(); }
+    else { toast("&#127942; Every sign mastered! Amazing!"); S.points+=25; save(); endFlash(); renderHome(); }
+  } else showFlash();
+}
+function endFlash(){
+  document.getElementById("flashArea").style.display="none";
+  document.getElementById("galleryArea").style.display="block";
+}
+
+/* ================= INIT ================= */
+load();
+buildGallery();
+buildTopicPick();
+renderHome();
+</script>
+</body>
+</html>
